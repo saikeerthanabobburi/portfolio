@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,355 +8,445 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --ink:#132A3A;
-    --paper:#F6F3EC;
-    --teal:#0E6E66;
-    --amber:#D98E04;
-    --slate:#54606B;
-    --line:#D9D2C2;
-    --card:#FFFFFF;
-  }
+:root{
+  --ink:#132A3A;
+  --paper:#F6F3EC;
+  --teal:#0E6E66;
+  --amber:#D98E04;
+  --slate:#54606B;
+  --line:#D9D2C2;
+  --card:#FFFFFF;
+}
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 
-  h1,h2,h3{
-    font-family:'Fraunces',Georgia,serif;
-    color:var(--ink);
-    margin:0;
-    font-weight:600;
-  }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+}
 
-  a{color:var(--teal);}
+h1,h2,h3{
+  font-family:'Fraunces',Georgia,serif;
+  color:var(--ink);
+  margin:0;
+  font-weight:600;
+}
 
-  .wrap{
-    max-width:960px;
-    margin:0 auto;
-    padding:0 32px;
-  }
+a{color:var(--teal);}
 
-  /* ---------- NAV ---------- */
-  nav{
-    position:sticky;
-    top:0;
-    z-index:10;
-    background:rgba(246,243,236,0.92);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding-top:16px;
-    padding-bottom:16px;
-  }
-  nav .brand{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    font-size:1.05rem;
-  }
-  nav ul{
-    list-style:none;
-    display:flex;
-    gap:28px;
-    margin:0;
-    padding:0;
-  }
-  nav a{
-    color:var(--slate);
-    text-decoration:none;
-    font-size:0.92rem;
-  }
-  nav a:hover{color:var(--teal);}
+.wrap{
+  max-width:960px;
+  margin:0 auto;
+  padding:0 32px;
+}
 
-  @media (max-width:640px){
-    nav ul{display:none;}
-  }
+/* NAVIGATION */
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(246,243,236,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
 
-  /* ---------- HERO ---------- */
-  .hero{
-    padding:88px 0 64px;
-    display:grid;
-    grid-template-columns:1.3fr 1fr;
-    gap:48px;
-    align-items:center;
-  }
-  .hero .eyebrow-line{
-    width:40px;
-    height:3px;
-    background:var(--amber);
-    margin-bottom:20px;
-    border-radius:2px;
-  }
-  .hero h1{
-    font-size:clamp(2.3rem, 4vw, 3.2rem);
-    line-height:1.08;
-    letter-spacing:-0.01em;
-  }
-  .hero .role{
-    margin-top:14px;
-    font-size:1.15rem;
-    color:var(--teal);
-    font-family:'Fraunces',serif;
-    font-style:italic;
-    font-weight:500;
-  }
-  .hero p.lede{
-    margin-top:22px;
-    max-width:52ch;
-    color:var(--slate);
-    font-size:1.02rem;
-  }
-  .hero .contacts{
-    margin-top:30px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:18px 26px;
-    font-size:0.92rem;
-    color:var(--ink);
-  }
-  .hero .contacts span{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-  }
-  .hero .contacts .dot{
-    width:5px;height:5px;border-radius:50%;background:var(--amber);display:inline-block;
-  }
+nav .wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:16px;
+  padding-bottom:16px;
+}
 
-  /* Hero chart motif */
-  .chart-card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:6px;
-    padding:22px 22px 16px;
-  }
-  .chart-card .cap{
-    font-size:0.78rem;
-    color:var(--slate);
-    margin-bottom:14px;
-  }
-  .chart-card svg{width:100%;height:auto;display:block;}
+nav .brand{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.05rem;
+}
 
-  /* ---------- SECTION SHELL ---------- */
-  section{padding:56px 0;border-top:1px solid var(--line);}
-  section .heading{
-    display:grid;
-    grid-template-columns:200px 1fr;
-    gap:32px;
-  }
-  section .heading h2{
-    font-size:1.5rem;
-    position:sticky;
-    top:80px;
-    align-self:start;
-  }
-  section .heading .index{
-    color:var(--amber);
-    font-family:'Fraunces',serif;
-    font-style:italic;
-    font-size:0.95rem;
-    display:block;
-    margin-bottom:6px;
-  }
-  @media (max-width:720px){
-    section .heading{grid-template-columns:1fr;}
-    section .heading h2{position:static;}
-  }
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:28px;
+  margin:0;
+  padding:0;
+}
 
-  /* ---------- ABOUT ---------- */
-  .about-body p{
-    max-width:64ch;
-    color:var(--slate);
-    font-size:1rem;
-  }
-  .about-body strong{color:var(--ink);}
+nav a{
+  color:var(--slate);
+  text-decoration:none;
+  font-size:0.92rem;
+}
 
-  /* ---------- EXPERIENCE ---------- */
-  .role-block{
-    border-left:2px solid var(--line);
-    padding-left:24px;
-    position:relative;
-  }
-  .role-block::before{
-    content:"";
-    position:absolute;
-    left:-6px;
-    top:6px;
-    width:10px;height:10px;
-    border-radius:50%;
-    background:var(--teal);
-  }
-  .role-title{
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:8px;
-    align-items:baseline;
-  }
-  .role-title h3{font-size:1.15rem;}
-  .role-title .org{color:var(--teal);font-weight:600;font-size:0.95rem;}
-  .role-block ul{
-    margin:16px 0 0;
-    padding-left:18px;
-    color:var(--slate);
-  }
-  .role-block li{margin-bottom:8px;}
-  .stack-tags{
-    margin-top:16px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .stack-tags span{
-    font-size:0.8rem;
-    padding:4px 11px;
-    border:1px solid var(--line);
-    border-radius:100px;
-    color:var(--slate);
-    background:var(--card);
-  }
+nav a:hover{color:var(--teal);}
 
-  /* ---------- PROJECT ---------- */
-  .project-card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:6px;
-    padding:28px 30px;
-  }
-  .project-card h3{font-size:1.2rem;margin-bottom:6px;}
-  .project-card .sub{color:var(--teal);font-size:0.9rem;font-weight:600;margin-bottom:16px;}
-  .project-card ul{margin:0;padding-left:18px;color:var(--slate);}
-  .project-card li{margin-bottom:8px;}
-  .metric-row{
-    display:flex;
-    gap:28px;
-    margin-top:22px;
-    flex-wrap:wrap;
-    border-top:1px solid var(--line);
-    padding-top:18px;
-  }
-  .metric-row div{min-width:120px;}
-  .metric-row .num{
-    font-family:'Fraunces',serif;
-    font-size:1.5rem;
-    color:var(--ink);
-    font-weight:600;
-  }
-  .metric-row .lab{font-size:0.8rem;color:var(--slate);}
+@media(max-width:640px){
+  nav ul{display:none;}
+}
 
-  /* ---------- SKILLS ---------- */
-  .skill-groups{display:flex;flex-direction:column;gap:22px;}
-  .skill-group .g-title{
-    font-size:0.85rem;
-    color:var(--teal);
-    font-weight:600;
-    margin-bottom:10px;
-  }
-  .skill-row{display:flex;flex-wrap:wrap;gap:10px;}
-  .skill-row span{
-    font-size:0.88rem;
-    padding:7px 14px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:5px;
-    color:var(--ink);
-  }
+/* HERO */
+.hero{
+  padding:88px 0 64px;
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:48px;
+  align-items:center;
+}
 
-  /* ---------- CERTS + SOFT SKILLS ---------- */
-  .split-two{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:36px;
-  }
-  @media (max-width:720px){.split-two{grid-template-columns:1fr;}}
-  .split-two h4{
-    font-family:'Inter';
-    font-size:0.85rem;
-    color:var(--teal);
-    font-weight:600;
-    margin:0 0 12px;
-  }
-  .split-two ul{margin:0;padding-left:18px;color:var(--slate);}
-  .split-two li{margin-bottom:8px;}
+.hero .eyebrow-line{
+  width:40px;
+  height:3px;
+  background:var(--amber);
+  margin-bottom:20px;
+  border-radius:2px;
+}
 
-  /* ---------- EDUCATION ---------- */
-  .edu-item{
-    display:grid;
-    grid-template-columns:110px 1fr;
-    gap:20px;
-    padding:16px 0;
-    border-bottom:1px solid var(--line);
-  }
-  .edu-item:last-child{border-bottom:none;}
-  .edu-item .yr{color:var(--slate);font-size:0.88rem;}
-  .edu-item h3{font-size:1rem;}
-  .edu-item .school{color:var(--slate);font-size:0.92rem;margin-top:3px;}
-  .edu-item .score{
-    display:inline-block;
-    margin-top:8px;
-    font-size:0.8rem;
-    color:var(--teal);
-    font-weight:600;
-  }
+.hero h1{
+  font-size:clamp(2.3rem,4vw,3.2rem);
+  line-height:1.08;
+}
 
-  /* ---------- FOOTER / CONTACT ---------- */
-  footer{
-    background:var(--ink);
-    color:var(--paper);
-    padding:64px 0 40px;
-  }
-  footer h2{color:var(--paper);font-size:1.7rem;}
-  footer p{color:#B9C3C9;max-width:48ch;margin-top:14px;}
-  .footer-links{
-    margin-top:32px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:14px 34px;
-  }
-  .footer-links a{
-    color:var(--paper);
-    text-decoration:none;
-    font-size:0.95rem;
-    border-bottom:1px solid rgba(246,243,236,0.35);
-    padding-bottom:2px;
-  }
-  .footer-links a:hover{border-color:var(--amber);color:var(--amber);}
-  .foot-note{
-    margin-top:48px;
-    padding-top:20px;
-    border-top:1px solid rgba(246,243,236,0.15);
-    font-size:0.8rem;
-    color:#8CA0A8;
-  }
+.hero .role{
+  margin-top:14px;
+  font-size:1.15rem;
+  color:var(--teal);
+  font-family:'Fraunces',serif;
+  font-style:italic;
+}
 
-  ::selection{background:var(--amber);color:var(--ink);}
+.hero p.lede{
+  margin-top:22px;
+  max-width:52ch;
+  color:var(--slate);
+  font-size:1.02rem;
+}
 
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-  }
+.hero .contacts{
+  margin-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px 26px;
+  font-size:0.92rem;
+}
+
+.hero .contacts span{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+
+.hero .contacts .dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--amber);
+}
+
+/* HERO CARD */
+.chart-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:22px;
+}
+
+.chart-card .cap{
+  font-size:0.78rem;
+  color:var(--slate);
+  margin-bottom:14px;
+}
+
+.chart-card svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+/* SECTIONS */
+section{
+  padding:56px 0;
+  border-top:1px solid var(--line);
+}
+
+section .heading{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:32px;
+}
+
+section .heading h2{
+  font-size:1.5rem;
+  position:sticky;
+  top:80px;
+  align-self:start;
+}
+
+section .heading .index{
+  color:var(--amber);
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:0.95rem;
+  display:block;
+  margin-bottom:6px;
+}
+
+@media(max-width:720px){
+  section .heading{grid-template-columns:1fr;}
+  section .heading h2{position:static;}
+  .hero{grid-template-columns:1fr;}
+}
+
+/* ABOUT */
+.about-body p{
+  max-width:64ch;
+  color:var(--slate);
+  font-size:1rem;
+}
+
+.about-body strong{color:var(--ink);}
+
+/* EXPERIENCE */
+.role-block{
+  border-left:2px solid var(--line);
+  padding-left:24px;
+  position:relative;
+}
+
+.role-block::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:6px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--teal);
+}
+
+.role-title{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:baseline;
+}
+
+.role-title h3{font-size:1.15rem;}
+
+.role-title .org{
+  color:var(--teal);
+  font-weight:600;
+  font-size:0.95rem;
+}
+
+.role-block ul{
+  margin:16px 0 0;
+  padding-left:18px;
+  color:var(--slate);
+}
+
+.role-block li{margin-bottom:8px;}
+
+.stack-tags{
+  margin-top:16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.stack-tags span{
+  font-size:0.8rem;
+  padding:4px 11px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  color:var(--slate);
+  background:var(--card);
+}
+
+/* PROJECTS */
+.project-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:28px 30px;
+}
+
+.project-card h3{
+  font-size:1.2rem;
+  margin-bottom:6px;
+}
+
+.project-card .sub{
+  color:var(--teal);
+  font-size:0.9rem;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+.project-card ul{
+  margin:0;
+  padding-left:18px;
+  color:var(--slate);
+}
+
+.project-card li{margin-bottom:8px;}
+
+/* SKILLS */
+.skill-groups{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+.skill-group .g-title{
+  font-size:0.85rem;
+  color:var(--teal);
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.skill-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.skill-row span{
+  font-size:0.88rem;
+  padding:7px 14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+/* CERTIFICATIONS */
+.split-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+}
+
+@media(max-width:720px){
+  .split-two{grid-template-columns:1fr;}
+}
+
+.split-two h4{
+  font-family:'Inter';
+  font-size:0.85rem;
+  color:var(--teal);
+  font-weight:600;
+  margin:0 0 12px;
+}
+
+.split-two ul{
+  margin:0;
+  padding-left:18px;
+  color:var(--slate);
+}
+
+.split-two li{margin-bottom:8px;}
+
+/* EDUCATION */
+.edu-item{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:20px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.edu-item:last-child{border-bottom:none;}
+
+.edu-item .yr{
+  color:var(--slate);
+  font-size:0.88rem;
+}
+
+.edu-item h3{font-size:1rem;}
+
+.edu-item .school{
+  color:var(--slate);
+  font-size:0.92rem;
+  margin-top:3px;
+}
+
+.edu-item .score{
+  display:inline-block;
+  margin-top:8px;
+  font-size:0.8rem;
+  color:var(--teal);
+  font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  background:var(--ink);
+  color:var(--paper);
+  padding:64px 0 40px;
+}
+
+footer h2{
+  color:var(--paper);
+  font-size:1.7rem;
+}
+
+footer p{
+  color:#B9C3C9;
+  max-width:48ch;
+  margin-top:14px;
+}
+
+.footer-links{
+  margin-top:32px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px 34px;
+}
+
+.footer-links a{
+  color:var(--paper);
+  text-decoration:none;
+  font-size:0.95rem;
+  border-bottom:1px solid rgba(246,243,236,0.35);
+  padding-bottom:2px;
+}
+
+.footer-links a:hover{
+  border-color:var(--amber);
+  color:var(--amber);
+}
+
+.foot-note{
+  margin-top:48px;
+  padding-top:20px;
+  border-top:1px solid rgba(246,243,236,0.15);
+  font-size:0.8rem;
+  color:#8CA0A8;
+}
+
+::selection{
+  background:var(--amber);
+  color:var(--ink);
+}
 </style>
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
 <nav>
   <div class="wrap">
     <div class="brand">Sai Keerthana</div>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#project">Project</a></li>
+      <li><a href="#project">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -363,131 +454,267 @@
   </div>
 </nav>
 
+<!-- HERO -->
 <header class="wrap hero">
   <div>
     <span class="eyebrow-line"></span>
+
     <h1>Bobburi Sai Keerthana</h1>
-    <div class="role">AI &amp; ML student, learning to read data and build with it</div>
-    <p class="lede">B.Tech Computer Science and Engineering (AI &amp; ML) student who enjoys turning messy datasets into dashboards people can actually act on. Comfortable moving between Python, PostgreSQL and Power BI to get from raw numbers to a clear answer.</p>
+
+    <div class="role">
+      AI &amp; ML Student | Python Developer | Data Analytics
+    </div>
+
+    <p class="lede">
+      B.Tech Computer Science and Engineering (AI &amp; ML) student
+      interested in Python development, data analytics, GPU acceleration
+      and building practical technology solutions.
+    </p>
+
     <div class="contacts">
       <span><span class="dot"></span>9573106474</span>
       <span><span class="dot"></span>saikeerthanabobburi@gmail.com</span>
-      <span><span class="dot"></span>LinkedIn</span>
-      <span><span class="dot"></span>GitHub</span>
+      <span><span class="dot"></span>
+        <a href="https://www.linkedin.com/in/bobburi-sai-keerthana-132600320" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+      <span><span class="dot"></span>
+        <a href="https://github.com/saikeerthanabobburi" target="_blank" rel="noopener">GitHub</a>
+      </span>
     </div>
   </div>
+
   <div class="chart-card">
-    <div class="cap">Shipment delivery performance — sample dashboard view</div>
+    <div class="cap">Selected work · Python development</div>
+
     <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-      <line x1="30" y1="10" x2="30" y2="160" stroke="#D9D2C2" stroke-width="1"/>
-      <line x1="30" y1="160" x2="300" y2="160" stroke="#D9D2C2" stroke-width="1"/>
-      <rect x="45" y="90" width="26" height="70" rx="2" fill="#0E6E66" opacity="0.85"/>
-      <rect x="85" y="60" width="26" height="100" rx="2" fill="#0E6E66" opacity="0.85"/>
-      <rect x="125" y="105" width="26" height="55" rx="2" fill="#0E6E66" opacity="0.5"/>
-      <rect x="165" y="40" width="26" height="120" rx="2" fill="#D98E04"/>
-      <rect x="205" y="75" width="26" height="85" rx="2" fill="#0E6E66" opacity="0.85"/>
-      <rect x="245" y="55" width="26" height="105" rx="2" fill="#0E6E66" opacity="0.6"/>
-      <polyline points="58,150 98,120 138,140 178,95 218,110 258,90" fill="none" stroke="#132A3A" stroke-width="2"/>
-      <circle cx="178" cy="95" r="4" fill="#132A3A"/>
-      <text x="30" y="180" font-family="Inter, sans-serif" font-size="9" fill="#54606B">Mon</text>
-      <text x="255" y="180" font-family="Inter, sans-serif" font-size="9" fill="#54606B">Sat</text>
+      <rect x="22" y="18" width="276" height="164" rx="7"
+            fill="#F6F3EC" stroke="#D9D2C2"/>
+      <text x="42" y="55" font-family="Inter" font-size="12"
+            fill="#0E6E66">PYTHON</text>
+      <text x="42" y="88" font-family="Fraunces" font-size="22"
+            fill="#132A3A">Build · Optimize</text>
+      <text x="42" y="116" font-family="Fraunces" font-size="22"
+            fill="#132A3A">· Analyze</text>
+      <path d="M42 143 H278" stroke="#D9D2C2" stroke-width="2"/>
+      <circle cx="52" cy="160" r="5" fill="#0E6E66"/>
+      <circle cx="72" cy="160" r="5" fill="#D98E04"/>
+      <circle cx="92" cy="160" r="5" fill="#0E6E66" opacity=".55"/>
     </svg>
   </div>
 </header>
 
+<!-- ABOUT -->
 <section id="about">
   <div class="wrap heading">
     <div>
       <span class="index">01</span>
       <h2>About</h2>
     </div>
+
     <div class="about-body">
-      <p>I'm currently in my final year of a B.Tech in Computer Science and Engineering, specialising in AI and Machine Learning, at <strong>Gouthami Institute of Technology and Management for Women</strong>. My interest sits at the intersection of data and decision-making — I like the part of a project where a spreadsheet of raw numbers turns into a dashboard someone can actually use to make a call.</p>
-      <p>That interest took shape through a data analysis internship, where I worked hands-on with real logistics and sales data — cleaning it, storing it properly, and visualising it so it told a clear story. I'm looking for an entry-level role where I can keep building that skill set alongside a team.</p>
+      <p>
+        I'm pursuing a B.Tech in Computer Science and Engineering,
+        specialising in AI and Machine Learning, at
+        <strong>Gouthami Institute of Technology and Management for Women</strong>.
+        I enjoy building Python applications and exploring how algorithms,
+        GPU acceleration and efficient memory handling can improve software performance.
+      </p>
+
+      <p>
+        Through my Python Development internship at Infotact Solutions
+        and Data Analysis internship at Silicon Technologies, along with
+        projects including GeneWeaver and ChronosMatch, I have gained
+        practical exposure to Python development, data analytics, CUDA,
+        distributed processing, Cython, debugging and testing.
+      </p>
     </div>
   </div>
 </section>
 
+<!-- EXPERIENCE -->
 <section id="experience">
   <div class="wrap heading">
     <div>
       <span class="index">02</span>
       <h2>Experience</h2>
     </div>
-    <div class="role-block">
-      <div class="role-title">
-        <h3>Data Analysis Intern</h3>
-        <span class="org">Silicon Technologies Pvt. Ltd.</span>
+
+    <div style="display:flex;flex-direction:column;gap:28px;">
+
+      <!-- PYTHON INTERNSHIP -->
+      <div class="role-block">
+        <div class="role-title">
+          <h3>Python Development Intern</h3>
+          <span class="org">Infotact Solutions</span>
+        </div>
+
+        <p style="color:var(--slate);margin:8px 0 0;">
+          April 2026 – June 2026 · September 2026 – November 2026
+        </p>
+
+        <ul>
+          <li>Completed a two-month internship focused on Python development and performance-oriented applications.</li>
+          <li>Worked on GeneWeaver, a GPU-Accelerated CRISPR Alignment Engine, exploring DNA sequence alignment, CUDA programming and distributed computing.</li>
+          <li>Worked on ChronosMatch, a Zero-Copy High-Frequency Trading Engine, exploring order matching, memory mapping and low-latency processing.</li>
+          <li>Gained practical exposure to GPU acceleration, memory management and performance optimization.</li>
+          <li>Practiced debugging, testing, benchmarking and collaborative development using Git and GitHub.</li>
+        </ul>
+
+        <div class="stack-tags">
+          <span>Python</span>
+          <span>NumPy</span>
+          <span>Numba CUDA</span>
+          <span>Dask</span>
+          <span>Cython</span>
+          <span>mmap</span>
+          <span>Git</span>
+          <span>GitHub</span>
+        </div>
       </div>
-      <ul>
-        <li>Cleaned and prepared logistics and sales datasets for analysis, handling the kind of inconsistencies that show up in real operational data.</li>
-        <li>Used PostgreSQL to store and manage the cleaned data, keeping it structured and ready for reporting.</li>
-        <li>Built interactive dashboards and visualisations in Power BI covering KPIs, shipment status, monthly trends, cost analysis and delivery performance.</li>
-        <li>Ran data quality checks to catch errors before they reached a dashboard or a decision-maker.</li>
-      </ul>
-      <div class="stack-tags">
-        <span>Python</span>
-        <span>PostgreSQL</span>
-        <span>Power BI</span>
-        <span>Data cleaning</span>
+
+      <!-- DATA ANALYTICS INTERNSHIP -->
+      <div class="role-block">
+        <div class="role-title">
+          <h3>Data Analysis Intern</h3>
+          <span class="org">Silicon Technologies Pvt. Ltd.</span>
+        </div>
+
+        <ul>
+          <li>Cleaned and prepared logistics and sales datasets for analysis, handling inconsistencies in operational data.</li>
+          <li>Used PostgreSQL to store and manage cleaned data in a structured format for reporting.</li>
+          <li>Built interactive dashboards and visualisations in Power BI covering KPIs, shipment status, monthly trends, cost analysis and delivery performance.</li>
+          <li>Performed data quality checks to identify errors before they reached dashboards or decision-makers.</li>
+        </ul>
+
+        <div class="stack-tags">
+          <span>Python</span>
+          <span>PostgreSQL</span>
+          <span>Power BI</span>
+          <span>Data Cleaning</span>
+          <span>Data Visualization</span>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- PROJECTS -->
 <section id="project">
   <div class="wrap heading">
     <div>
       <span class="index">03</span>
-      <h2>Project</h2>
+      <h2>Projects</h2>
     </div>
-    <div class="project-card">
-      <h3>Logistics / Sales Data Analytics</h3>
-      <div class="sub">Python · PostgreSQL · Power BI</div>
-      <ul>
-        <li>Built a full analytics workflow from raw data to finished dashboard, using Python for processing and Power BI for visualisation.</li>
-        <li>Handled data cleaning, preprocessing and quality checks so the numbers feeding the dashboard could be trusted.</li>
-        <li>Designed an interactive Power BI dashboard covering shipment status, cost, distance and delivery performance.</li>
-      </ul>
-      <div class="metric-row">
-        <div><div class="num">3</div><div class="lab">tools in the stack</div></div>
-        <div><div class="num">4</div><div class="lab">dashboard focus areas</div></div>
-        <div><div class="num">1</div><div class="lab">end-to-end pipeline</div></div>
-      </div>
+
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      <!-- PROJECT 1 -->
+      <article class="project-card">
+        <h3>Volume Gesture Control System</h3>
+
+        <div class="sub">
+          Python · OpenCV · MediaPipe · Pycaw
+        </div>
+
+        <ul>
+          <li>Developed a real-time hand gesture system to control computer volume using webcam input.</li>
+          <li>Used OpenCV and MediaPipe for hand tracking and finger movement detection.</li>
+          <li>Adjusted system volume based on the distance between the thumb and index finger using Pycaw.</li>
+        </ul>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="project-card">
+        <h3>GeneWeaver – GPU-Accelerated CRISPR Alignment Engine</h3>
+
+        <div class="sub">
+          Python · NumPy · Numba CUDA · Dask
+        </div>
+
+        <ul>
+          <li>Worked on DNA sequence alignment using CPU- and GPU-based processing.</li>
+          <li>Explored CUDA kernels, GPU memory management and distributed processing using Dask.</li>
+        </ul>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="project-card">
+        <h3>ChronosMatch – Zero-Copy High-Frequency Trading Engine</h3>
+
+        <div class="sub">
+          Python · Cython · mmap · Ring Buffers
+        </div>
+
+        <ul>
+          <li>Worked on a high-performance financial order-matching engine for processing BUY and SELL orders.</li>
+          <li>Explored memory-mapped communication, ring buffers and Cython-based performance optimization.</li>
+        </ul>
+      </article>
+
     </div>
   </div>
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
   <div class="wrap heading">
     <div>
       <span class="index">04</span>
       <h2>Skills</h2>
     </div>
+
     <div class="skill-groups">
+
       <div class="skill-group">
-        <div class="g-title">Programming languages</div>
-        <div class="skill-row"><span>C</span><span>Python</span></div>
+        <div class="g-title">Programming Languages</div>
+        <div class="skill-row">
+          <span>C</span>
+          <span>Python</span>
+        </div>
       </div>
+
       <div class="skill-group">
         <div class="g-title">Technologies</div>
-        <div class="skill-row"><span>HTML</span><span>CSS</span><span>UI/UX</span></div>
+        <div class="skill-row">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>OpenCV</span>
+          <span>MediaPipe</span>
+          <span>NumPy</span>
+          <span>Numba CUDA</span>
+          <span>Dask</span>
+          <span>Cython</span>
+        </div>
       </div>
+
       <div class="skill-group">
         <div class="g-title">Tools</div>
-        <div class="skill-row"><span>Visual Studio Code</span><span>PostgreSQL</span><span>Power BI</span></div>
+        <div class="skill-row">
+          <span>Visual Studio Code</span>
+          <span>Git</span>
+          <span>GitHub</span>
+          <span>mmap</span>
+          <span>Ring Buffers</span>
+          <span>PostgreSQL</span>
+          <span>Power BI</span>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- CERTIFICATIONS -->
 <section id="certifications">
   <div class="wrap heading">
     <div>
       <span class="index">05</span>
-      <h2>Certifications &amp; strengths</h2>
+      <h2>Certifications &amp; Strengths</h2>
     </div>
+
     <div class="split-two">
+
       <div>
         <h4>Certifications</h4>
         <ul>
@@ -498,32 +725,41 @@
           <li>Prompt Engineering</li>
         </ul>
       </div>
+
       <div>
-        <h4>Soft skills</h4>
+        <h4>Soft Skills</h4>
         <ul>
           <li>Communication</li>
-          <li>Creative thinking</li>
-          <li>Problem solving</li>
+          <li>Creative Thinking</li>
+          <li>Problem Solving</li>
+          <li>Teamwork</li>
         </ul>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- EDUCATION -->
 <section id="education">
   <div class="wrap heading">
     <div>
       <span class="index">06</span>
       <h2>Education</h2>
     </div>
+
     <div>
+
       <div class="edu-item">
         <div class="yr">2023 – 2027</div>
         <div>
           <h3>B.Tech, Computer Science and Engineering (AI &amp; ML)</h3>
-          <div class="school">Gouthami Institute of Technology and Management for Women</div>
+          <div class="school">
+            Gouthami Institute of Technology and Management for Women
+          </div>
         </div>
       </div>
+
       <div class="edu-item">
         <div class="yr">2021 – 2023</div>
         <div>
@@ -532,6 +768,7 @@
           <span class="score">84.1%</span>
         </div>
       </div>
+
       <div class="edu-item">
         <div class="yr">2021</div>
         <div>
@@ -540,22 +777,41 @@
           <span class="score">10/10 CGPA</span>
         </div>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
 <footer id="contact">
   <div class="wrap">
     <span class="eyebrow-line"></span>
-    <h2>Let's talk</h2>
-    <p>Open to entry-level and internship opportunities in data analysis, AI/ML and related fields. Reach out directly, or connect on LinkedIn or GitHub.</p>
+
+    <h2>Let's Talk</h2>
+
+    <p>
+      Open to entry-level and internship opportunities in Python development,
+      data analysis, AI/ML and related fields. Reach out directly, or connect
+      with me on LinkedIn or GitHub.
+    </p>
+
     <div class="footer-links">
       <a href="tel:9573106474">9573106474</a>
-      <a href="mailto:saikeerthanabobburi@gmail.com">saikeerthanabobburi@gmail.com</a>
-      <a href="#">LinkedIn</a>
-      <a href="#">GitHub</a>
+
+      <a href="mailto:saikeerthanabobburi@gmail.com">
+        saikeerthanabobburi@gmail.com
+      </a>
+
+      <a href="https://www.linkedin.com/in/bobburi-sai-keerthana-132600320"
+         target="_blank" rel="noopener">LinkedIn</a>
+
+      <a href="https://github.com/saikeerthanabobburi"
+         target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="foot-note">Bobburi Sai Keerthana — Portfolio</div>
+
+    <div class="foot-note">
+      Bobburi Sai Keerthana — Portfolio
+    </div>
   </div>
 </footer>
 
